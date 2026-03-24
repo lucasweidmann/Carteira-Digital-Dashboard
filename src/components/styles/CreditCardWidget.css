@@ -1,0 +1,264 @@
+.credit-card-widget {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-base);
+}
+
+.credit-card-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+}
+
+.credit-card-widget__header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.credit-card-widget__link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition);
+
+  &:hover {
+    gap: var(--spacing-sm);
+  }
+}
+
+.credit-card-widget__container {
+  position: relative;
+  height: 220px;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Credit Card Base Styles */
+.credit-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ffffff, #f0f9ff);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: translateX(50px) rotateY(90deg);
+}
+
+.credit-card--active {
+  opacity: 1;
+  transform: translateX(0) rotateY(0);
+  z-index: 10;
+}
+
+/* Credit Card Gradients */
+.credit-card.gradient-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: white;
+}
+
+.credit-card.gradient-secondary {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+  color: white;
+}
+
+.credit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.credit-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.credit-card__type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.credit-card__logo {
+  font-size: 24px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.credit-card__chip {
+  width: 50px;
+  height: 40px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+.credit-card__chip::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.2) 6px,
+    rgba(255, 255, 255, 0.2) 8px
+  );
+  border-radius: 2px;
+}
+
+.credit-card__body {
+  margin-bottom: var(--spacing-lg);
+}
+
+.credit-card__number {
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin: 0 0 var(--spacing-lg) 0;
+  font-weight: 500;
+}
+
+.credit-card__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.credit-card__label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 2px;
+}
+
+.credit-card__holder {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.credit-card__expiry {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.credit-card__balance {
+  position: absolute;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  text-align: right;
+}
+
+.credit-card__balance p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.credit-card__balance-amount {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.credit-card-widget__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.credit-card-widget__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  padding: 0;
+
+  &:hover {
+    background: var(--text-light);
+  }
+
+  &.active {
+    background: var(--primary-color);
+    width: 24px;
+    border-radius: 4px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .credit-card-widget__container {
+    height: 200px;
+  }
+
+  .credit-card {
+    padding: var(--spacing-md);
+  }
+
+  .credit-card__number {
+    font-size: 16px;
+  }
+
+  .credit-card__balance-amount {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .credit-card-widget {
+    padding: var(--spacing-md);
+  }
+
+  .credit-card-widget__header h2 {
+    font-size: 18px;
+  }
+
+  .credit-card-widget__container {
+    height: 180px;
+  }
+
+  .credit-card {
+    padding: var(--spacing-md);
+  }
+
+  .credit-card__number {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .credit-card__header {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .credit-card__chip {
+    width: 45px;
+    height: 35px;
+  }
+
+  .credit-card__balance-amount {
+    font-size: 16px;
+  }
+}

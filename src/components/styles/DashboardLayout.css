@@ -1,0 +1,126 @@
+.dashboard {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-light);
+  overflow: hidden;
+}
+
+.dashboard__wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dashboard__main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--spacing-2xl);
+}
+
+/* Summary Grid */
+.dashboard__summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Cards Section */
+.dashboard__cards-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Charts Grid */
+.dashboard__charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Content Grid - Main Layout */
+.dashboard__content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--spacing-lg);
+}
+
+.dashboard__left-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: 100%;
+}
+
+.dashboard__right-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .dashboard__main {
+    padding: var(--spacing-xl);
+  }
+
+  .dashboard__charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard__content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard__right-column {
+    order: -1;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .dashboard__wrapper {
+    width: 100%;
+  }
+
+  .dashboard__main {
+    padding: var(--spacing-lg);
+  }
+
+  .dashboard__summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .dashboard__cards-section {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .dashboard__charts-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .dashboard__content-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard__main {
+    padding: var(--spacing-md);
+  }
+
+  .dashboard__summary-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
